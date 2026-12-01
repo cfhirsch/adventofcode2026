@@ -15,7 +15,11 @@ namespace AdventOfCode2026.Solutions
 
         public string SolvePartTwo(bool test)
         {
-            throw new NotImplementedException();
+            IEnumerable<int> nums = PuzzleReader.GetPuzzleInput(1, test).Select(s => Int32.Parse(s));
+
+            int result = nums.GroupBy(n => n).OrderBy(n => n.Count()).Take(3).Aggregate(1, (i, j) => i * j.Key);
+
+            return result.ToString();
         }
     }
 }
