@@ -1,4 +1,5 @@
-﻿using AdventofCode2026.Utilities;
+﻿using System.Net.NetworkInformation;
+using AdventofCode2026.Utilities;
 
 namespace AdventOfCode2026
 {
@@ -39,7 +40,39 @@ namespace AdventOfCode2026
 
         public string SolvePartTwo(bool test)
         {
-            throw new NotImplementedException();
+            string program = PuzzleReader.GetPuzzleInput(2, test).First();
+
+            string pathPart = "roygbv";
+
+            int pos = 0;
+            int dist = 0;
+
+            while (program.Length > 0)
+            {
+                int d = 6;
+                
+                char current = pathPart[pos];
+
+                int currIndex = program.IndexOf(current);
+                while (currIndex < 0)
+                {
+                    d--;
+                    pos--;
+                    if (pos < 0)
+                    {
+                        pos = 5;
+                    }
+
+                    current = pathPart[pos];
+                    currIndex = program.IndexOf(current);
+                }
+
+                dist += d;
+
+                program = program.Remove(currIndex, 1);
+            }
+
+            return dist.ToString();
         }
     }
 }
