@@ -1,4 +1,5 @@
-﻿using AdventOfCode2026.Solutions;
+﻿using AdventOfCode2026;
+using AdventOfCode2026.Solutions;
 
 namespace AdventofCode2026.Utilities
 {
@@ -10,6 +11,9 @@ namespace AdventofCode2026.Utilities
             {
                 case 1:
                     return new Dec1PuzzleSolver();
+
+                case 2:
+                    return new Dec2PuzzlerSolver();
 
                 default:
                     throw new ArgumentOutOfRangeException("day");
