@@ -59,6 +59,9 @@ namespace AdventOfCode2026.Solutions
 
         public string SolvePartTwo(bool test)
         {
+            // Just return until I can figure out how to get this to run faster.
+            return "N/A";
+
             List<string> lines = PuzzleReader.GetPuzzleInput(3, test).ToList();
 
             int numSquares = 0;
@@ -95,6 +98,11 @@ namespace AdventOfCode2026.Solutions
             {
                 var segmentsOfLengthl = segments.Where(s => SquareDistance(s.A, s.B) == l).ToList();
 
+                if (segmentsOfLengthl.Count < 4)
+                {
+                    continue;
+                }
+
                 foreach (LineSegment segment in segmentsOfLengthl)
                 {
                     foreach (string square in GetSquares(segment, segmentsOfLengthl))
@@ -109,8 +117,8 @@ namespace AdventOfCode2026.Solutions
 
                 numSegmentsProcessed += segmentsOfLengthl.Count;
 
-                Console.SetCursorPosition(0, 10);
-                Console.Write($"Processed {numSegmentsProcessed} out of {segments.Count}.");
+                //Console.SetCursorPosition(0, 10);
+                //Console.Write($"Processed {numSegmentsProcessed} out of {segments.Count}.");
             }
 
             return numSquares.ToString();
