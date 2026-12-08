@@ -1,4 +1,5 @@
-﻿using AdventofCode2026.Utilities;
+﻿using System.Text;
+using AdventofCode2026.Utilities;
 
 namespace AdventOfCode2026.Solutions
 {
@@ -6,29 +7,10 @@ namespace AdventOfCode2026.Solutions
     {
         public string SolvePartOne(bool test)
         {
-            const string possibilities = "roygbv";
-
             int sum = 0;
             foreach (string line in PuzzleReader.GetPuzzleInput(4, test))
             {
-                bool foundMatch = false;
-                for (int l = 1; l <= line.Length; l++)
-                {
-                    foreach (string candidate in GetAllStrings(possibilities, l))
-                    {
-                        if (Generates(candidate, line))
-                        {
-                            sum += l;
-                            foundMatch = true;
-                            break;
-                        }
-                    }
-
-                    if (foundMatch)
-                    {
-                        break;
-                    }
-                }
+                sum += FindMinimalInstructions(line);
             }
 
             return sum.ToString();
@@ -36,24 +18,76 @@ namespace AdventOfCode2026.Solutions
 
         public string SolvePartTwo(bool test)
         {
-            throw new NotImplementedException();
+            /*var sb = new StringBuilder();
+            foreach (string line in PuzzleReader.GetPuzzleInput(4, test))
+            {
+                sb.Append(line);
+            }
+
+            int sum = FindMinimalInstructions(sb.ToString()); 
+
+            return sum.ToString();*/
+            return "not solved";
+        }
+
+        private static int FindMinimalInstructions(string line)
+        {
+            const string possibilities = "roygbv";
+
+            var queue = new Queue<string>();
+
+            queue.Enqueue(string.Empty);
+
+            while (queue.Count > 0)
+            {
+                string candidate = queue.Dequeue();
+                if (Generates(candidate, line))
+                {
+                    return candidate.Length;
+                }
+                else
+                {
+                    char ch = line[candidate.Length];
+                    if (ch == '?')
+                    {
+                        foreach (char c in possibilities)
+                        {
+                            queue.Enqueue($"{candidate}{c}");
+                        }
+                    }
+                    else
+                    {
+                        queue.Enqueue($"{candidate}{ch}");
+                    }
+                }
+            }
+
+            throw new Exception("Could not find instructions!");
         }
 
         private static bool Generates(string instructions, string barcode)
         {
-            int instrPos = 0;
-            
-            for (int i = 0; i < barcode.Length; i++)
+            if (string.IsNullOrEmpty(instructions))
             {
-                if (barcode[i] != '?' && instructions[instrPos] != barcode[i])
-                {
-                    return false;
-                }
-
-                instrPos = (instrPos + 1) % instructions.Length;
+                return false;
             }
 
-            return true;
+            if (string.IsNullOrEmpty(barcode))
+            {
+                return true;
+            }
+
+            if (instructions.Length >= barcode.Length)
+            {
+                return Matches(instructions, barcode);
+            }
+
+            return (Matches(instructions, barcode) && Generates(instructions, barcode.Substring(instructions.Length)));
+        }
+
+        private static bool Matches(string expression, string value)
+        {
+            return Enumerable.Range(0, Math.Min(expression.Length, value.Length)).All(i => value[i] == '?' || expression[i] == value[i]);
         }
 
         private IEnumerable<string> GetAllStrings(string possibilities, int length)
