@@ -4,7 +4,7 @@ using AdventofCode2026.Utilities;
 bool test = false;
 
 var watch = new Stopwatch();
-for (int i = 1; i <= 4; i++)
+for (int i = 1; i <= 5; i++)
 {
     IPuzzleSolver puzzleSolver = PuzzleSolverFactory.GetPuzzleSolver(i);
     Console.WriteLine("===========================================================================");
