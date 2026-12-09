@@ -1,7 +1,7 @@
 ﻿using System.Diagnostics;
 using AdventofCode2026.Utilities;
 
-bool test = true;
+bool test = false;
 
 var watch = new Stopwatch();
 for (int i = 1; i <= 5; i++)

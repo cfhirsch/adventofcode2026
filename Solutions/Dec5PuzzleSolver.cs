@@ -13,8 +13,7 @@ namespace AdventOfCode2026.Solutions
 
         public string SolvePartTwo(bool test)
         {
-            return "NotSolved";
-            //return Solve(test, isPartTwo: true);
+            return Solve(test, isPartTwo: true);
         }
 
         private static int DecToOct(int n)
@@ -33,7 +32,7 @@ namespace AdventOfCode2026.Solutions
             }
 
             bool first = true;
-            while (n > 0)
+            while (m > 0)
             {
                 (int quot, int rem) = Math.DivRem(n, m);
 
