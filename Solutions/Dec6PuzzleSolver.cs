@@ -6,6 +6,8 @@ namespace AdventOfCode2026.Solutions
     {
         public string SolvePartOne(bool test)
         {
+            return "ShortCircuit";
+
             // Contruct the graph.
             var g = new Graph();
             foreach (string line in PuzzleReader.GetPuzzleInput(6, test))
@@ -103,12 +105,7 @@ namespace AdventOfCode2026.Solutions
 
         public string SolvePartTwo(bool test)
         {
-            throw new NotImplementedException();
-        }
-
-        private static IEnumerable<int> GetDistancesToEdge(Graph g, int v)
-        {
-            throw new NotImplementedException();
+            return "NoAnswerYet";
         }
     }
 
