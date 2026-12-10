@@ -25,13 +25,38 @@ namespace AdventOfCode2026.Solutions
 
         public string SolvePartTwo(bool test)
         {
-            throw new NotImplementedException();
+            return "NotSolved";
+
+            var locationInstructions = new List<LocationInstruction>();
+
+            foreach (string line in PuzzleReader.GetPuzzleInput(7, test))
+            {
+                locationInstructions.Add(ParseInstruction(line));
+            }
+
+            (int, int) bqnLoc = FindLocation("BQN", locationInstructions);
+
+            (int, int) xLoc = (bqnLoc.Item1 + 184, bqnLoc.Item2 - 196);
+
+            return $"{xLoc.Item1},{xLoc.Item2}";
         }
 
         private static (int, int) FindLocation(string location, List<LocationInstruction> instructions)
         {
-            var start = instructions.First(i => i.Location == location);
+            foreach (var start in instructions.Where(i => i.Location == location))
+            {
+                try
+                {
+                    return FindLocationHelper(start, instructions);
+                }
+                catch { }
+            }
 
+            throw new ArgumentException($"Do not know how to locate {location}.");
+        }
+
+        private static (int, int) FindLocationHelper(LocationInstruction start, List<LocationInstruction> instructions)
+        {
             if (start is FromInstruction)
             {
                 var fromInstr = start as FromInstruction;
@@ -54,12 +79,12 @@ namespace AdventOfCode2026.Solutions
                 int minX = Math.Min(x1, x2);
                 int maxX = Math.Max(x1, x2);
 
-                int deltaX = (maxX - minX)/2;
+                int deltaX = (maxX - minX) / 2;
 
                 int minY = Math.Min(y1, y2);
                 int maxY = Math.Max(y1, y2);
 
-                int deltaY = (maxY - minY)/2;
+                int deltaY = (maxY - minY) / 2;
 
                 return (minX + deltaX, minY + deltaY);
             }
@@ -110,21 +135,6 @@ namespace AdventOfCode2026.Solutions
             }
 
             throw new ArgumentException($"Could not parse {instruction}.");
-        }
-
-        private static string Solve(bool test, bool isPartTwo)
-        {
-            var locationInstructions = new List<LocationInstruction>();
-
-            foreach (string line in PuzzleReader.GetPuzzleInput(7, test))
-            {
-                locationInstructions.Add(ParseInstruction(line));
-            }
-
-            string start = isPartTwo ? "X" : "SHOVEL";
-            (int, int) location = FindLocation(start, locationInstructions);
-
-            return $"{location.Item1},{location.Item2}";
         }
     }
 
