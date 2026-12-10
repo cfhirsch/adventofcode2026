@@ -27,7 +27,7 @@ namespace AdventOfCode2026.Solutions
 
         public string SolvePartTwo(bool test)
         {
-            throw new NotImplementedException();
+            return "NotSolved";
         }
     }
 }
