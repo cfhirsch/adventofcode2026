@@ -111,6 +111,21 @@ namespace AdventOfCode2026.Solutions
 
             throw new ArgumentException($"Could not parse {instruction}.");
         }
+
+        private static string Solve(bool test, bool isPartTwo)
+        {
+            var locationInstructions = new List<LocationInstruction>();
+
+            foreach (string line in PuzzleReader.GetPuzzleInput(7, test))
+            {
+                locationInstructions.Add(ParseInstruction(line));
+            }
+
+            string start = isPartTwo ? "X" : "SHOVEL";
+            (int, int) location = FindLocation(start, locationInstructions);
+
+            return $"{location.Item1},{location.Item2}";
+        }
     }
 
     internal abstract class LocationInstruction 
