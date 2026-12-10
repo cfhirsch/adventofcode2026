@@ -30,6 +30,9 @@ namespace AdventofCode2026.Utilities
                 case 7:
                     return new Dec7PuzzleSolver();
 
+                case 8:
+                    return new Dec8PuzzleSolver();
+
                 default:
                     throw new ArgumentOutOfRangeException("day");
             }
