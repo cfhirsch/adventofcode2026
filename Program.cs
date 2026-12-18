@@ -1,10 +1,10 @@
 ﻿using System.Diagnostics;
 using AdventofCode2026.Utilities;
 
-bool test = false;
+bool test = true;
 
 var watch = new Stopwatch();
-for (int i = 1; i <= 8; i++)
+for (int i = 1; i <= 9; i++)
 {
     IPuzzleSolver puzzleSolver = PuzzleSolverFactory.GetPuzzleSolver(i);
     Console.WriteLine("===========================================================================");
